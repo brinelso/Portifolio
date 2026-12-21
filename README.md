@@ -15,10 +15,16 @@ Abra `http://localhost:3000` no navegador. Para gerar a versão de produção, u
 
 - `app/layout.tsx`: idioma, metadados e estilos globais.
 - `app/page.tsx`: entrada da página inicial.
-- `app/components/portfolio.tsx`: seções e conteúdo do portfólio.
+- `app/data/projects.ts`: cadastro dos projetos (título, resumo, papel, tecnologias, status, período, capa e links).
+- `app/components/project-card.tsx`: card com inclinação 3D no hover, brilho que segue o cursor e capas.
+- `app/components/portfolio.tsx`: seções do portfólio.
 - `app/components/motion.tsx`: componentes reutilizáveis de revelação.
 - `app/globals.css`: tema, tipografia, efeitos e acessibilidade de movimento.
 - `public/curriculo.pdf`: currículo servido pelo botão de download.
 - `public/eu.jpeg`: foto de perfil exibida na seção Sobre.
 
-As capas usam as logos dos repositórios indicados e o ícone HeartPulse para o Portal SUS. As imagens remotas estão configuradas em `app/components/portfolio.tsx`.
+## Adicionar um projeto
+
+Copie um objeto em `app/data/projects.ts` e preencha os campos. Coloque imagens em `public/projects/<slug>/`.
+`featured: true` coloca o projeto na grade principal; `false` o envia para "Outros projetos".
+Deixe `status` e `role` vazios até confirmar: o card esconde o que não estiver preenchido.
