@@ -2,7 +2,7 @@
 
 import { ArrowUpRight } from "lucide-react";
 import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { useEffect, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import type { Project, ProjectCover } from "../data/projects";
 
 const spring = { stiffness: 160, damping: 18, mass: 0.6 };
@@ -52,7 +52,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const body = (
     <>
       <div className="relative aspect-[16/10] overflow-hidden bg-[#151514]">
-        <Cover cover={project.cover} />
+        <Cover cover={project.cover} playable={tilt} />
         {tilt && <motion.div aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: glare }} />}
         <span className="mono absolute left-4 top-4 bg-[#0b0b0a]/85 px-2.5 py-1.5 text-[11px] uppercase tracking-[.08em]">{num} · {project.category}</span>
         {project.status && <span className="mono absolute right-4 top-4 bg-[#f2efe9] px-2.5 py-1.5 text-[11px] uppercase tracking-[.06em] text-[#0b0b0a]">{project.status}</span>}
@@ -90,8 +90,10 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   );
 }
 
-function Cover({ cover }: { cover: ProjectCover }) {
+function Cover({ cover, playable }: { cover: ProjectCover; playable: boolean }) {
   switch (cover.kind) {
+    case "video":
+      return <VideoCover cover={cover} playable={playable} />;
     case "image":
       return (
         <>
@@ -123,4 +125,41 @@ function Cover({ cover }: { cover: ProjectCover }) {
         </div>
       );
   }
+}
+
+/**
+ * Mostra o poster parado e toca o vídeo enquanto o mouse está sobre o card.
+ * Em touch ou com movimento reduzido, fica só o poster (o vídeo nem é baixado: preload="none").
+ */
+function VideoCover({ cover, playable }: { cover: Extract<ProjectCover, { kind: "video" }>; playable: boolean }) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    const card = video?.closest(".project-card");
+    if (!video || !card || !playable) return;
+    const play = () => void video.play().catch(() => {});
+    const pause = () => video.pause();
+    card.addEventListener("pointerenter", play);
+    card.addEventListener("pointerleave", pause);
+    return () => {
+      card.removeEventListener("pointerenter", play);
+      card.removeEventListener("pointerleave", pause);
+      video.pause();
+    };
+  }, [playable]);
+
+  return (
+    <video
+      ref={ref}
+      src={cover.src}
+      poster={cover.poster}
+      aria-label={cover.alt}
+      muted
+      loop
+      playsInline
+      preload="none"
+      className="cover-zoom absolute inset-0 h-full w-full object-cover"
+    />
+  );
 }
