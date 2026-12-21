@@ -7,8 +7,9 @@
  * - `role` descreve SUA contribuição. Enquanto não estiver confirmada, deixe `undefined`:
  *   o card simplesmente não mostra a linha.
  * - `links` aceita apenas URLs reais. Sem link, o card não vira link.
- * - `cover` define a capa. Use `kind: "image"` (imagem fixa) ou `kind: "screen"` (captura de página
- *   inteira que rola no hover), com arquivos em `public/projects/<slug>/`. Informe width/height reais
+ * - `cover` define a capa. Use `kind: "image"` (imagem fixa), `kind: "screen"` (captura de página
+ *   inteira que rola no hover) ou `kind: "video"` (mp4 curto e mudo que toca no hover), com arquivos
+ *   em `public/projects/<slug>/`. Informe width/height reais
  *   da imagem em "screen". As telas atuais de SciTec OS, Leads, Bit-AI, Voidware e Portal SUS são
  *   prévias ilustrativas: troque por capturas reais quando tiver.
  */
@@ -19,6 +20,8 @@ export type ProjectCover =
   | { kind: "image"; src: string; alt: string; sprite?: { src: string; alt: string }; pixelated?: boolean }
   /** Tela longa que rola dentro de uma "janela" quando o mouse passa (como uma captura de página inteira). */
   | { kind: "screen"; src: string; alt: string; width: number; height: number; backdrop: string }
+  /** Vídeo curto de gameplay: mostra o poster parado e toca quando o mouse passa no card. */
+  | { kind: "video"; src: string; poster: string; alt: string }
   | { kind: "wordmark"; text: string; accent?: string };
 
 export type Project = {
@@ -50,11 +53,10 @@ export const projects: Project[] = [
     period: "2026",
     context: "Projeto de faculdade",
     cover: {
-      kind: "image",
-      src: "/projects/covid-survivor/bioma-lava.png",
-      alt: "",
-      sprite: { src: "/projects/covid-survivor/medico.png", alt: "Médico em pixel art, personagem jogável de COVID SURVIVOR" },
-      pixelated: true,
+      kind: "video",
+      src: "/projects/covid-survivor/gameplay.mp4",
+      poster: "/projects/covid-survivor/gameplay-poster.webp",
+      alt: "Gameplay de COVID SURVIVOR: o médico enfrenta o chefe Colosso Celeste cercado de vírus",
     },
     links: { repo: "https://github.com/brinelso/COVID_SURVIVOR" },
     featured: true,
