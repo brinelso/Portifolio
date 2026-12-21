@@ -44,7 +44,7 @@ export const projects: Project[] = [
     category: "Jogo · Unity",
     summary:
       "Sobrevivência em arena 2D. Um médico combina elementos para criar magias, atravessa ondas de vírus e enfrenta cinco chefes em busca dos vinte pergaminhos da cura.",
-    role: undefined, // TODO: confirmar contribuição (código, design, arte?) e se foi em grupo
+    role: "Desenvolvimento completo do jogo",
     stack: ["Unity", "C#", "Game design"],
     status: undefined, // TODO: confirmar se está concluído ou em andamento
     period: "2026",
@@ -65,7 +65,7 @@ export const projects: Project[] = [
     category: "Sistema interno",
     summary:
       "Sistema de gestão operacional da SciTec Jr.: funis de processo por diretoria, ferramentas setoriais e permissões verificadas no servidor.",
-    role: undefined, // TODO: confirmar quais partes desenvolveu e se pode divulgar telas
+    role: "Desenvolvimento completo do sistema",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Auth.js", "Tailwind"],
     status: undefined,
     period: "2026",
@@ -79,12 +79,12 @@ export const projects: Project[] = [
     title: "B2B Leads Manager",
     category: "Dados · Automação",
     summary:
-      "Pipeline em Python que minera comércios de um bairro, audita a saúde técnica dos sites e classifica cada estabelecimento em uma oferta comercial, exportando tudo em CSV.",
-    role: undefined, // TODO: confirmar papel e se há demonstração
-    stack: ["Python", "pandas", "Overpass API", "Nominatim"],
+      "Pipeline em Python que minera comércios de um bairro, audita a saúde técnica dos sites e classifica cada estabelecimento em uma oferta comercial. Uma etapa com IA pontua o potencial de cada lead.",
+    role: "Integração ao SciTec OS e evolução com IA para qualificar e pontuar os leads",
+    stack: ["Python", "pandas", "Overpass API", "Nominatim", "IA"],
     status: undefined,
     period: "2026",
-    context: "Projeto pessoal",
+    context: "Integrado ao SciTec OS",
     cover: { kind: "screen", src: "/projects/b2b-leads-manager/tela.webp", alt: "Prévia ilustrativa da interface do B2B Leads Manager", width: 1280, height: 1189, backdrop: "radial-gradient(120% 90% at 80% 0%, #7a1f1a 0%, #2a1412 55%, #121110 100%)" },
     links: { repo: "https://github.com/brinelso/Projeto-Lead-Manager" },
     featured: true,
