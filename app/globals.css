@@ -23,15 +23,28 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .focus-ring:focus-visible { outline: 2px solid var(--red-bright); outline-offset: 6px; }
 .pixelated { image-rendering: pixelated; }
 
+/* Foto da seção Sobre: cor e zoom entram devagar e saem sem salto. */
+.portrait img { filter: grayscale(1) contrast(1.08) brightness(.95); transform: scale(1.001); transition: filter 1.2s cubic-bezier(.22,1,.36,1), transform 1.6s cubic-bezier(.22,1,.36,1); will-change: filter, transform; }
+.portrait .corner { transition: transform .9s cubic-bezier(.22,1,.36,1); }
+@media (hover: hover) and (pointer: fine) {
+  .portrait:hover img { filter: grayscale(0) contrast(1.02) brightness(1); transform: scale(1.04); }
+  .portrait:hover .corner-tr { transform: translate(6px,-6px); }
+  .portrait:hover .corner-bl { transform: translate(-6px,6px); }
+}
+
 /* Cards de projeto: elevação, borda/luz vermelha, zoom da capa e seta. A inclinação 3D vem do Framer Motion. */
 .project-card { transition: border-color .4s ease, box-shadow .5s ease, translate .5s cubic-bezier(.22,1,.36,1); will-change: transform; }
 .project-card .cover-zoom { transition: transform .8s cubic-bezier(.22,1,.36,1); }
 .project-card .cover-float { transition: translate .6s cubic-bezier(.22,1,.36,1); }
+.project-card .screen-shot { object-position: 50% 0%; transition: object-position .8s cubic-bezier(.25,1,.5,1); }
+.project-card .screen-window { transition: transform .8s cubic-bezier(.22,1,.36,1); }
 .project-card .card-arrow { transition: transform .4s cubic-bezier(.22,1,.36,1), background-color .3s ease, border-color .3s ease; }
 @media (hover: hover) and (pointer: fine) {
   .project-card:hover { border-color: var(--red); box-shadow: 0 40px 80px -30px rgba(230,58,46,.35); translate: 0 -8px; }
   .project-card:hover .cover-zoom { transform: scale(1.06); }
   .project-card:hover .cover-float { translate: 0 -4%; }
+  .project-card:hover .screen-shot { object-position: 50% 100%; transition: object-position var(--scroll-duration, 4s) linear; }
+  .project-card:hover .screen-window { transform: translateY(-3%); }
   .project-card:hover .card-arrow { transform: translate(6px,-6px); background: var(--red); border-color: var(--red); }
 }
 .project-card:focus-visible { border-color: var(--red); }
@@ -40,4 +53,5 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .project-card:hover { translate: none; }
+  .project-card:hover .screen-shot { object-position: 50% 0%; }
 }

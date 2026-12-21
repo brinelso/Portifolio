@@ -103,33 +103,18 @@ function Cover({ cover }: { cover: ProjectCover }) {
           )}
         </>
       );
-    case "system":
+    case "screen": {
+      // Quanto mais longa a tela, mais lenta a rolagem no hover (entre 2,5 s e 7 s).
+      const seconds = Math.min(7, Math.max(2.5, (cover.height / cover.width) * 3.2));
       return (
-        <div aria-hidden className="cover-zoom absolute inset-x-[8%] bottom-0 top-[14%] grid grid-cols-4 gap-2.5 border border-b-0 border-[#2f2d2a] bg-[#1b1a18] p-3.5">
-          {[3, 2, 1, 2].map((rows, col) => (
-            <div key={col} className="flex flex-col gap-2">
-              <div className={`h-2 ${col === 0 ? "w-3/5 bg-[#e63a2e]" : "w-1/2 bg-[#6e6a64]"}`} />
-              {Array.from({ length: rows }).map((_, i) => (
-                <div key={i} className={`h-11 ${col === 1 && i === 1 ? "border border-[#e63a2e] bg-[#2e1a18]" : "bg-[#262421]"}`} />
-              ))}
-            </div>
-          ))}
-        </div>
-      );
-    case "data":
-      return (
-        <div aria-hidden className="absolute inset-0">
-          <div className="cover-zoom absolute inset-0 bg-[linear-gradient(#1e1d1b_1px,transparent_1px),linear-gradient(90deg,#1e1d1b_1px,transparent_1px)] bg-[size:28px_28px]" />
-          <span className="absolute left-[14%] top-[22%] h-3 w-3 rounded-full bg-[#e63a2e] shadow-[0_0_0_8px_rgba(230,58,46,.18)]" />
-          <span className="absolute left-[38%] top-[48%] h-2.5 w-2.5 rounded-full bg-[#f2efe9]" />
-          <span className="absolute left-[26%] top-[68%] h-2.5 w-2.5 rounded-full bg-[#e63a2e]" />
-          <span className="absolute left-[50%] top-[28%] h-2.5 w-2.5 rounded-full bg-[#6e6a64]" />
-          <div className="mono absolute bottom-[16%] right-[7%] top-[16%] flex w-[44%] flex-col gap-1.5 border border-[#2f2d2a] bg-[#141312] p-3 text-[11px] text-[#b5b1aa]">
-            <span className="text-[#f2efe9]">leads.csv</span><span>nome, site, oferta</span>
-            <span><i className="not-italic text-[#e63a2e]">●</i> criar_site</span><span><i className="not-italic text-[#f2efe9]">●</i> otimizar</span><span><i className="not-italic text-[#6e6a64]">●</i> dados_bi</span>
+        <div className="absolute inset-0" style={{ background: cover.backdrop }}>
+          <div className="screen-window absolute inset-x-[6%] bottom-0 top-[9%] overflow-hidden rounded-t-[10px] border border-b-0 border-white/15 shadow-[0_24px_50px_-12px_rgba(0,0,0,.7)]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={cover.src} alt={cover.alt} loading="lazy" width={cover.width} height={cover.height} className="screen-shot h-full w-full object-cover object-top" style={{ ["--scroll-duration" as string]: `${seconds}s` }} />
           </div>
         </div>
       );
+    }
     case "wordmark":
       return (
         <div aria-hidden className="cover-zoom mono absolute inset-0 flex items-center justify-center text-[clamp(3.5rem,9vw,7.5rem)] font-medium tracking-[-.06em]">

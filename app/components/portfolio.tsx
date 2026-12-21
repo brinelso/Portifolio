@@ -140,13 +140,13 @@ function About() {
       <div className={`${wrap} grid gap-12 border-t border-[#2a2826] pt-6 lg:grid-cols-12 lg:gap-10`}>
         <Reveal className="lg:col-span-4">
           <SectionLabel index="03">Sobre</SectionLabel>
-          <div className="group relative mt-6 max-w-[360px]">
+          <div className="portrait relative mt-6 max-w-[360px]">
             <div className="aspect-[4/5] overflow-hidden bg-[#171716]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/eu.jpeg" alt="João Gabriel Vaz" className="h-full w-full object-cover object-[center_42%] grayscale contrast-110 transition-[filter,transform] duration-700 ease-out group-hover:scale-105 group-hover:grayscale-0" />
+              <img src="/eu.jpeg" alt="João Gabriel Vaz" className="h-full w-full object-cover object-[center_42%]" />
             </div>
-            <span aria-hidden className="absolute -right-2 -top-2 h-14 w-14 border-r-2 border-t-2 border-[#e63a2e]" />
-            <span aria-hidden className="absolute -bottom-2 -left-2 h-14 w-14 border-b-2 border-l-2 border-[#e63a2e]" />
+            <span aria-hidden className="corner corner-tr absolute -right-2 -top-2 h-14 w-14 border-r-2 border-t-2 border-[#e63a2e]" />
+            <span aria-hidden className="corner corner-bl absolute -bottom-2 -left-2 h-14 w-14 border-b-2 border-l-2 border-[#e63a2e]" />
           </div>
         </Reveal>
         <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6">
