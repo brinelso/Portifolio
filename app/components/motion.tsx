@@ -1,38 +1,173 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import type { ReactNode } from "react";
+import { LazyMotion, MotionConfig, domAnimation, m, useReducedMotion, useSpring } from "framer-motion";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
+import type { ProjectCover } from "../data/projects";
+import { ArrowRight, Check, Copy, X } from "lucide-react";
 
-export function Reveal({ children, delay = 0, className = "" }: { children: ReactNode; delay?: number; className?: string }) {
+const spring = { stiffness: 220, damping: 24 };
+
+export function Frame({ children, cover }: { children: ReactNode; cover: ProjectCover }) {
   const reduce = useReducedMotion();
+  const x = useSpring(0, spring);
+  const y = useSpring(0, spring);
+  const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(false);
+  const [ready, setReady] = useState(false);
+  const illustration = cover.kind === "type" ? cover.illustration : undefined;
+
+  useEffect(() => {
+    const card = ref.current?.closest("article");
+    if (!card || reduce) return;
+    const allowed = matchMedia("(any-hover: hover) and (prefers-reduced-motion: no-preference)");
+    const reset = () => {
+      x.set(0);
+      y.set(0);
+      setActive(false);
+    };
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === "touch" || !allowed.matches || card.querySelector("dialog[open]")) return;
+      const box = card.getBoundingClientRect();
+      setActive(true);
+      x.set(4 - (8 * (event.clientY - box.top)) / box.height);
+      y.set((10 * (event.clientX - box.left)) / box.width - 5);
+    };
+    card.addEventListener("pointerenter", move);
+    card.addEventListener("pointermove", move);
+    card.addEventListener("pointerleave", reset);
+    card.addEventListener("click", reset);
+    window.addEventListener("blur", reset);
+    allowed.addEventListener("change", reset);
+    return () => {
+      card.removeEventListener("pointerenter", move);
+      card.removeEventListener("pointermove", move);
+      card.removeEventListener("pointerleave", reset);
+      card.removeEventListener("click", reset);
+      window.removeEventListener("blur", reset);
+      allowed.removeEventListener("change", reset);
+    };
+  }, [reduce, x, y]);
+
   return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y: 26 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.18 }}
-      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
+    <MotionConfig reducedMotion="user">
+      <LazyMotion features={domAnimation}>
+        <div className="frame" ref={ref} data-playing={active && (ready || cover.kind === "capture")}>
+          <m.div
+            className="media"
+            style={reduce ? undefined : { rotateX: x, rotateY: y, transformPerspective: 1000 }}
+          >
+            {children}
+            {illustration && (active || ready) && (
+              <div className="preview" aria-hidden>
+                <Image {...illustration} alt="" unoptimized onLoad={() => setReady(true)} />
+                <span className="play mono">Prévia ilustrativa</span>
+              </div>
+            )}
+            {cover.kind === "gameplay" && active && (
+              <video
+                aria-hidden
+                className="preview"
+                muted
+                loop
+                playsInline
+                autoPlay
+                poster={cover.poster}
+                src={cover.src}
+                onPlaying={() => setReady(true)}
+              />
+            )}
+          </m.div>
+        </div>
+      </LazyMotion>
+    </MotionConfig>
   );
 }
 
-export function WordReveal({ words, className = "" }: { words: string[]; className?: string }) {
-  const reduce = useReducedMotion();
+export function Details({ title, video, children }: { title: string; video: boolean; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
+  const [open, setOpen] = useState(false);
+
+  function show() {
+    // O diálogo nativo restaura o foco que estava ativo antes de showModal.
+    // Focar aqui inclui navegadores que não focam botões ao clicar.
+    trigger.current?.focus({ preventScroll: true });
+    ref.current?.showModal();
+    heading.current?.focus({ preventScroll: true });
+    setOpen(true);
+  }
+
   return (
-    <span className={className} aria-label={words.join(" ")}>
-      {words.map((word, index) => (
-        <span key={`${word}-${index}`} className="mr-[.24em] inline-block overflow-hidden pb-[.08em] pt-[.12em] pr-[.12em] align-bottom">
-          <motion.span
-            aria-hidden="true"
-            className="inline-block"
-            initial={reduce ? false : { y: "110%", opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.2 + index * 0.12, ease: [0.22, 1, 0.36, 1] }}
-          >{word}</motion.span>
+    <>
+      <button
+        ref={trigger}
+        type="button"
+        className="text-link details-trigger"
+        aria-haspopup="dialog"
+        onClick={show}
+      >
+        Ver detalhes
+        <span className="sr-only">
+          {" "}
+          de {title}
+          {video && " e ver gameplay"}
         </span>
-      ))}
-    </span>
+        <ArrowRight size={17} aria-hidden />
+      </button>
+      <dialog
+        ref={ref}
+        aria-label={title}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) ref.current?.close();
+        }}
+        onClose={() => {
+          if (!ref.current?.open) setOpen(false);
+        }}
+      >
+        <div className="modal-panel">
+          <header className="modal-header">
+            <h2 tabIndex={-1} ref={heading}>
+              {title}
+            </h2>
+            <button type="button" className="close" aria-label="Fechar" onClick={() => ref.current?.close()}>
+              <X size={22} aria-hidden />
+            </button>
+          </header>
+          {open && <div className="modal-body">{children}</div>}
+        </div>
+      </dialog>
+    </>
+  );
+}
+
+export function CopyEmail({ email }: { email: string }) {
+  const [message, setMessage] = useState("");
+  useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(""), 3500);
+    return () => clearTimeout(timer);
+  }, [message]);
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email);
+      setMessage("E-mail copiado");
+    } catch {
+      setMessage("Selecione o endereço para copiar");
+    }
+  }
+
+  return (
+    <div className="copy">
+      <button className="text-link" type="button" onClick={copy}>
+        {message === "E-mail copiado" ? <Check size={17} aria-hidden /> : <Copy size={17} aria-hidden />}
+        <span>{message || "Copiar e-mail"}</span>
+      </button>
+      <span role="status" className="sr-only">
+        {message}
+      </span>
+    </div>
   );
 }
