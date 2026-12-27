@@ -62,6 +62,9 @@ export function Details({ title, video, children }: { title: string; video: bool
   const [open, setOpen] = useState(false);
 
   function show() {
+    // O diálogo nativo restaura o foco que estava ativo antes de showModal.
+    // Focar aqui inclui navegadores que não focam botões ao clicar.
+    trigger.current?.focus({ preventScroll: true });
     ref.current?.showModal();
     heading.current?.focus({ preventScroll: true });
     setOpen(true);
@@ -91,8 +94,7 @@ export function Details({ title, video, children }: { title: string; video: bool
           if (event.target === event.currentTarget) ref.current?.close();
         }}
         onClose={() => {
-          setOpen(false);
-          trigger.current?.focus({ preventScroll: true });
+          if (!ref.current?.open) setOpen(false);
         }}
       >
         <div className="modal-panel">
@@ -129,9 +131,14 @@ export function CopyEmail({ email }: { email: string }) {
   }
 
   return (
-    <button className="copy text-link" type="button" onClick={copy}>
-      {message === "E-mail copiado" ? <Check size={17} aria-hidden /> : <Copy size={17} aria-hidden />}
-      <span role="status">{message || "Copiar e-mail"}</span>
-    </button>
+    <div className="copy">
+      <button className="text-link" type="button" onClick={copy}>
+        {message === "E-mail copiado" ? <Check size={17} aria-hidden /> : <Copy size={17} aria-hidden />}
+        <span>{message || "Copiar e-mail"}</span>
+      </button>
+      <span role="status" className="sr-only">
+        {message}
+      </span>
+    </div>
   );
 }

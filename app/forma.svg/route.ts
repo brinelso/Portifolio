@@ -24,5 +24,7 @@ export function GET() {
     .map((ring) => ring.ellipse)
     .join("");
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400"><g fill="#0b0b0a" stroke="#ff4234" stroke-width="1.7">${paths}</g></svg>`;
-  return new Response(svg, { headers: { "Content-Type": "image/svg+xml" } });
+  return new Response(svg, {
+    headers: { "Content-Type": "image/svg+xml", "Cache-Control": "public, max-age=86400" },
+  });
 }

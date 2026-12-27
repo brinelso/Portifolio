@@ -101,10 +101,10 @@ export const projects: Project[] = [
     summary:
       "No meu TCC, trabalhei na interface, na autenticação e no banco de dados de uma aplicação que gera conteúdo com IA.",
     role: "Front-end, autenticação, modelagem relacional e integração com APIs REST",
-    note: "O acesso à conta e a geração de conteúdo fazem parte do mesmo fluxo.",
+    note: "Como ligar a interface às APIs de geração de conteúdo?",
     decision: "Da conta ao conteúdo",
     detail:
-      "Modelei as relações entre os dados e integrei a interface às APIs REST. O fluxo reúne acesso à conta e geração de conteúdo na mesma aplicação.",
+      "Modelei as relações entre os dados e integrei a interface às APIs REST. Também trabalhei na autenticação de quem usa a aplicação.",
     stack: ["React", "Node.js", "MySQL", "Firebase"],
     cover: { kind: "type", motif: "title" },
     sources: [{ label: "Código", href: "https://github.com/pedrohkf/BIT-AI" }],
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     context: "Hackathon",
     summary: "Adaptei o protótipo de um hackathon para demonstrar a navegação sem depender do back-end.",
     role: "Prototipação e adaptação para demonstração local",
-    note: "O protótipo permite explorar os portais sem conexão com o servidor.",
+    note: "Como mostrar a navegação do Portal SUS sem o back-end?",
     decision: "Uma demonstração independente",
     detail:
       "Trabalhei na prototipação, corrigi importações e preparei o fluxo de seleção de portais. A demonstração permite percorrer as opções de acesso aos serviços.",
@@ -134,7 +134,7 @@ export const projects: Project[] = [
     summary:
       "No programa trainee da SciTec Jr., participei de um projeto em equipe para simular uma loja de periféricos.",
     // TODO: confirmar a contribuição individual antes de atribuir funcionalidades.
-    note: "Os produtos acompanham a navegação na mesma aba.",
+    note: "O que acontece com os itens ao sair da página do produto?",
     decision: "Como o carrinho mantém os itens",
     detail:
       "A loja reúne nove produtos em três categorias. O carrinho usa sessionStorage para manter os itens durante a navegação na mesma aba. A compra é simulada.",

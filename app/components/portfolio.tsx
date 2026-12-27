@@ -64,8 +64,8 @@ function Hero() {
           Estudante da <strong>UNIFESP</strong> <span>·</span> Técnico em Desenvolvimento de Sistemas
         </p>
         <p className="lead">
-          Criei o SciTec OS para organizar o trabalho das diretorias da SciTec Jr. Integrei a ele uma
-          ferramenta de prospecção e usei IA para pontuar oportunidades de negócio.
+          Criei o SciTec OS para organizar o trabalho das diretorias da SciTec Jr. Também integrei o Leads
+          Manager ao sistema e usei IA para pontuar oportunidades de negócio.
         </p>
         <div className="actions">
           <a href="#projetos" className="button primary">
@@ -82,7 +82,7 @@ function Hero() {
         <i />
         <i />
         <i />
-        <Image src="/forma.svg" alt="" width={500} height={400} priority unoptimized />
+        <Image src="/forma.svg" alt="" width={500} height={400} priority fetchPriority="high" unoptimized />
       </div>
     </section>
   );

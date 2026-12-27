@@ -120,6 +120,7 @@ export function ProjectCard({
                 alt={cover.alt}
               />
             )}
+            {compact && cover.kind === "type" && <p className="note">{project.note}</p>}
             <h3>{project.decision}</h3>
             <p>{project.detail}</p>
             <p className="stack mono">{stack.join(" · ")}</p>
