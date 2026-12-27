@@ -6,7 +6,7 @@ A versão anterior deixou a forma de abertura quase estática, limitou a stack a
 
 - **Abertura.** O nó se transforma ao passar o mouse. A direção e a proximidade do cursor alteram a curva, a inclinação e a espessura das seções. Clique, toque, Enter e Espaço alternam entre nó, infinito, órbita e hélice. A animação para em repouso e fora de vista. O SVG estático mantém a forma antes da hidratação.
 - **Cartões.** A capa tipográfica dá lugar à prévia quando o ponteiro entra no cartão. Cinco telas antigas são marcadas como “Prévia ilustrativa”. O jogo usa a gravação do repositório. As fichas têm visualização manual para teclado e toque.
-- **Stack.** A grade de 28 linguagens, ferramentas e tecnologias é filtrável por projeto. Os dados vêm da lista de cada projeto. Os destaques indicam as tecnologias presentes no trabalho, sem atribuir a autoria inteira a João. Java e Spring Boot aparecem como interesses.
+- **Stack.** A grade de 28 linguagens, ferramentas e tecnologias é filtrável por projeto. Os dados vêm da lista de cada projeto. Os destaques indicam as tecnologias presentes no trabalho, sem atribuir a autoria inteira a João. Java e Spring Boot ficam na grade sem asteriscos e sem nota adicional.
 - **Retrato.** O navegador carrega o JPEG original por demanda. A foto ganha cor no hover e aparece colorida em dispositivos sem hover.
 - **Contato.** Nome, e-mail e mensagem são validados antes da revisão. O visitante pode editar o rascunho, copiá-lo ou abrir o aplicativo de e-mail. O envio direto via Resend está preparado e desligado na prévia. Veja a [configuração](../README.md#contato).
 - **Movimento reduzido.** A preferência do sistema desativa entradas, inclinação, rolagem automática, reprodução no hover e deformação contínua. A troca explícita de forma passa a ser instantânea.
@@ -37,6 +37,13 @@ O pacote local `docs/relatorios-locais/lighthouse-interacoes.zip` contém os sei
 - A 320 e 1366 px, Enter abriu as seis fichas e Esc devolveu o foco ao botão correto. As cinco telas ilustrativas abriram por teclado.
 - A revisão local preservou o texto ao editar e codificou acentos e caracteres especiais no link de e-mail. O teste isolado da ação de servidor simulou o provedor, incluindo falha de rede, recusa, aceitação, validação e controle de frequência. Nenhuma mensagem foi enviada.
 - Os testes de largura usaram o navegador de desktop. Ainda falta verificar em aparelho físico, com leitor de tela e com a preferência de redução de movimento ativada no sistema. O tratamento dessa preferência foi inspecionado no código.
+
+## Revisão dos links e das funções
+
+- Os oito endereços distintos do GitHub responderam com HTTP 200. “Versão em Python” abre o repositório do Leads e “Integração” abre o módulo correspondente no SciTec OS. O LinkedIn pediu reCAPTCHA. O identificador coincide com o do currículo e do perfil no GitHub, mas a página final não pôde ser verificada.
+- As seis âncoras internas e 51 recursos locais responderam como esperado. O download entrega o PDF atualizado. O telefone, e-mail, LinkedIn e GitHub do currículo ganharam links clicáveis. A renderização a 120 dpi ficou idêntica antes e depois.
+- Testados novamente os seis cartões, reprodução do vídeo, teclado e foco nas fichas, filtros da stack e revisão e edição do formulário. A verificação de nove larguras entre 320 e 1440 px não apontou rolagem horizontal.
+- A nova rodada local teve 100 em todas as quatro categorias nas três execuções mobile e três desktop. LCP mediano de 904,8 ms no mobile e 344,6 ms no desktop, com CLS zero. Relatórios locais em `docs/relatorios-locais/lighthouse-links.zip`.
 
 ## O que ainda depende de João
 
