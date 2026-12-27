@@ -71,8 +71,8 @@ export const projects: Project[] = [
       illustration: { src: "/projects/b2b-leads-manager/tela.webp", width: 1280, height: 1189 },
     },
     sources: [
-      { label: "Código original", href: "https://github.com/brinelso/Projeto-Lead-Manager" },
-      { label: "Integração", href: scitec },
+      { label: "Versão em Python", href: "https://github.com/brinelso/Projeto-Lead-Manager" },
+      { label: "Integração", href: scitec + "/tree/main/app/tools/lead-miner" },
     ],
     featured: true,
   },
