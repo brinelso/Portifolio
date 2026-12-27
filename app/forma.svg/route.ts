@@ -1,5 +1,5 @@
 // Projeção ortográfica de seções circulares ao longo de uma curva espacial.
-// A geração ocorre no build, sem canvas, animação contínua ou JS no navegador.
+// Versão estática usada antes da hidratação e sem JavaScript.
 export const dynamic = "force-static";
 
 function section(t: number) {

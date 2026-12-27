@@ -5,6 +5,8 @@ import { featuredProjects, otherProjects } from "../data/projects";
 import { ProjectCard } from "./project-card";
 import { CopyEmail } from "./motion";
 
+import { Sculpture } from "./sculpture";
+
 function Header() {
   return (
     <header className="shell masthead">
@@ -57,7 +59,12 @@ function Hero() {
       <div className="intro">
         <p className="eyebrow field">Engenharia de software</p>
         <h1 id="name">
-          {profile.name}
+          {profile.name.split(" ").map((word, i) => (
+            <span key={word}>
+              {i > 0 && " "}
+              <b style={{ animationDelay: i * 80 + "ms" }}>{word}</b>
+            </span>
+          ))}
           <span aria-hidden>.</span>
         </h1>
         <p className="training">
@@ -77,13 +84,7 @@ function Hero() {
           </div>
         </div>
       </div>
-      <div className="sculpture" aria-hidden>
-        <i />
-        <i />
-        <i />
-        <i />
-        <Image src="/forma.svg" alt="" width={500} height={400} priority fetchPriority="high" unoptimized />
-      </div>
+      <Sculpture />
     </section>
   );
 }
@@ -147,14 +148,16 @@ function About() {
     <section id="sobre" className="section split about">
       <div>
         <SectionTitle>Sobre mim</SectionTitle>
-        <Image
-          className="portrait"
-          src="/eu.jpeg"
-          alt="João Gabriel Vaz"
-          width={1200}
-          height={1600}
-          sizes="(min-width: 1100px) 360px, (min-width: 768px) 35vw, (min-width: 420px) 360px, 90vw"
-        />
+        <div className="photo">
+          <Image
+            className="portrait"
+            src="/eu.jpeg"
+            alt="João Gabriel Vaz"
+            width={1200}
+            height={1600}
+            unoptimized
+          />
+        </div>
       </div>
       <div className="bio">
         <p>
