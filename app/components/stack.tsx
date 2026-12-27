@@ -62,7 +62,6 @@ export function Stack({ children, projects }: StackProps) {
         <ul className="tool-grid" aria-label="Linguagens e ferramentas">
           {tools.map(([name, Icon], i) => {
             const lit = filter.stack.includes(name);
-            const interest = name === "Java" || name === "Spring Boot";
             return (
               <li key={name} data-lit={lit} style={{ transitionDelay: (i % 7) * 26 + "ms" }}>
                 {typeof Icon === "string" ? (
@@ -77,17 +76,11 @@ export function Stack({ children, projects }: StackProps) {
                 ) : (
                   <Icon className="tool-icon" size={36} strokeWidth={1.6} aria-hidden />
                 )}
-                <span>
-                  {name}
-                  {interest && <sup aria-hidden>*</sup>}
-                </span>
+                <span>{name}</span>
               </li>
             );
           })}
         </ul>
-        <p className="tool-note mono">
-          <span>*</span> Tenho interesse em aprofundar meus estudos de Java e Spring Boot.
-        </p>
       </div>
     </section>
   );

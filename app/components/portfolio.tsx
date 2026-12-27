@@ -174,7 +174,7 @@ function About() {
         </p>
         <p>
           Gosto de trabalhar no back-end e de aplicar IA a tarefas específicas, como qualificar contatos
-          comerciais. Também me interesso por Java e Spring Boot.
+          comerciais.
         </p>
         <p className="languages mono">Português nativo · Inglês intermediário</p>
       </div>

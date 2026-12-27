@@ -819,8 +819,7 @@ video {
   font-size: clamp(1.65rem, 3vw, 2.8rem);
   gap: 12px;
 }
-.filter-hint,
-.tool-note {
+.filter-hint {
   color: var(--muted);
   margin-top: 24px;
 }
@@ -879,10 +878,6 @@ video {
     color 0.25s,
     background 0.25s,
     border-color 0.25s;
-}
-.tool-grid sup,
-.tool-note span {
-  color: var(--accent);
 }
 .tool-icon {
   width: 34px;
