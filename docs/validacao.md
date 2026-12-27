@@ -1,4 +1,6 @@
-# Build Log · Validação da Fase 3
+# Build Log · Validação inicial da Fase 3
+
+> Registro histórico da primeira entrega. A [revisão das interações](interacoes.md) documenta a versão atual, incluindo as prévias ilustrativas, a foto, o formulário e as novas medições.
 
 **Resultado local** — As três execuções de cada perfil atingiram a meta de 95 ou mais nas quatro categorias. A mediana móvel de LCP permaneceu praticamente igual. A redução mais clara apareceu nos bytes transferidos e no tempo de exibição do maior elemento no desktop.
 
