@@ -5,7 +5,7 @@ export const dynamic = "force-static";
 function section(t: number) {
   const { sin, cos, atan2, hypot, PI } = Math;
   const x = 250 + 62 * (sin(t) + 2 * sin(2 * t));
-  const y = 181 + 49 * (cos(t) - 2 * cos(2 * t));
+  const y = 216 + 49 * (cos(t) - 2 * cos(2 * t));
   const z = -75 * sin(3 * t);
   const dx = 62 * (cos(t) + 4 * cos(2 * t));
   const dy = 49 * (4 * sin(2 * t) - sin(t));
