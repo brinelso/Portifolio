@@ -202,7 +202,6 @@ h1 b {
 @keyframes rise {
   from {
     transform: translateY(0.34em) rotate(2deg);
-    opacity: 0.35;
   }
 }
 .training,
@@ -358,12 +357,22 @@ h1 span[aria-hidden] {
     .contact-form {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 28%;
+      animation-range: entry 0% cover 26%;
+    }
+    .tool-grid li {
+      animation: lift-tool linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 21%;
+    }
+    @keyframes lift-tool {
+      from {
+        scale: 0.84;
+        translate: 0 24px;
+      }
     }
     @keyframes reveal {
       from {
-        opacity: 0.4;
-        translate: 0 30px;
+        translate: 0 36px;
       }
     }
   }
@@ -787,6 +796,9 @@ video {
     right: 12px;
   }
 }
+.bio {
+  align-self: center;
+}
 .bio > p:first-child {
   font-size: clamp(1.4rem, 2.1vw, 2rem);
   color: var(--paper);
@@ -802,6 +814,10 @@ video {
   grid-template-columns: minmax(240px, 1fr) 3fr;
   gap: clamp(28px, 4vw, 64px);
   align-items: start;
+}
+.toolbox .section-title {
+  font-size: clamp(1.65rem, 3vw, 2.8rem);
+  gap: 12px;
 }
 .filter-hint,
 .tool-note {
@@ -883,11 +899,14 @@ video {
 .icon-express,
 .icon-linux,
 .icon-prisma {
-  filter: invert(1);
+  --icon-filter: invert(1);
+  filter: var(--icon-filter);
 }
 .icon-pandas,
-.icon-mysql {
-  filter: brightness(1.55);
+.icon-mysql,
+.icon-java {
+  --icon-filter: brightness(1.85) contrast(0.78);
+  filter: var(--icon-filter);
 }
 .tool-grid li[data-lit="false"]:not(:hover) {
   background: transparent;
@@ -896,7 +915,7 @@ video {
 }
 .tool-grid li[data-lit="false"]:not(:hover) .tool-icon {
   opacity: 0.38;
-  filter: grayscale(1) brightness(1.8);
+  filter: var(--icon-filter, brightness(1)) grayscale(1) brightness(1.4);
 }
 .toolbox:has(button:not(:first-child)[aria-pressed="true"]) li[data-lit="true"] {
   border-color: var(--red);
@@ -1186,6 +1205,10 @@ footer.section {
   .wide {
     grid-template-columns: 1.2fr 1fr;
   }
+  .wide .frame {
+    align-self: center;
+    aspect-ratio: 1.24;
+  }
   .archive-grid {
     gap: 12px;
   }
@@ -1276,6 +1299,7 @@ footer.section {
     display: flex;
   }
   .wide .frame {
+    align-self: stretch;
     aspect-ratio: 16/10;
     order: 1;
     margin: 0 14px 14px;

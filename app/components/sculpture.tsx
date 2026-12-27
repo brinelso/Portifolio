@@ -37,6 +37,7 @@ function animate(button: HTMLButtonElement, canvas: HTMLCanvasElement, label: HT
     x = 0,
     y = 0,
     force = 0;
+  let pulseStart = performance.now();
   let frame = 0,
     previous = 0;
 
@@ -56,7 +57,10 @@ function animate(button: HTMLButtonElement, canvas: HTMLCanvasElement, label: HT
     x += (px - x) * Math.min(1, ease * 2);
     y += (py - y) * Math.min(1, ease * 2);
     const time = now * 0.002;
-    const tilt = force * (x * 0.5 + 0.13 * sin(time));
+    // Uma onda percorre o nó na entrada e a cada toque. O repouso não usa CPU.
+    const progress = reduced.matches ? 1 : Math.min(1, Math.max(0, now - pulseStart) / 1850);
+    const pulse = progress === 1 ? 0 : sin(Math.PI * progress) ** 2;
+    const tilt = pulse * 0.21 + force * (x * 0.5 + 0.13 * sin(time));
     const pitch = force * (y * 0.44 + 0.17 * cos(time));
     const ct = cos(tilt),
       st = sin(tilt),
@@ -85,7 +89,7 @@ function animate(button: HTMLButtonElement, canvas: HTMLCanvasElement, label: HT
       const pull = force * Math.exp(-(dx * dx + dy * dy) / 16800);
       p.x += 0.54 * pull * dx;
       p.y += 0.54 * pull * dy;
-      p.r = 56 - 13 * force + 10 * wave * force + 28 * pull;
+      p.r = 56 - 13 * force + 10 * wave * force + 28 * pull + 14 * pulse * wave;
       scale = Math.min(scale, 243 / (Math.abs(p.x) + p.r), 195 / (Math.abs(p.y) + p.r));
     }
     order.sort((a, b) => points[a].z - points[b].z);
@@ -113,7 +117,7 @@ function animate(button: HTMLButtonElement, canvas: HTMLCanvasElement, label: HT
     }
     ctx.restore();
     canvas.hidden = false;
-    if (active || force > 0.001 || weights[target] < 0.999) schedule();
+    if (progress < 1 || active || force > 0.001 || weights[target] < 0.999) schedule();
   }
   function choose(index: number) {
     target = index % names.length;
@@ -135,6 +139,7 @@ function animate(button: HTMLButtonElement, canvas: HTMLCanvasElement, label: HT
     choose(resting);
   }
   function cycle() {
+    pulseStart = performance.now();
     resting = (target + 1) % names.length;
     choose(resting);
   }
@@ -196,7 +201,9 @@ export function Sculpture() {
       <canvas ref={canvas} hidden aria-hidden />
       <span className="shape-label mono">
         <Shuffle size={15} aria-hidden />
-        <span ref={label}>{names[0]}</span>
+        <span ref={label} aria-live="polite">
+          {names[0]}
+        </span>
       </span>
     </button>
   );
