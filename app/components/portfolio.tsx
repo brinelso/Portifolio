@@ -4,6 +4,7 @@ import { profile } from "../data/profile";
 import { featuredProjects, otherProjects, projects } from "../data/projects";
 import { ProjectCard } from "./project-card";
 import { CopyEmail } from "./motion";
+import { ContactForm } from "./contact-form";
 import { Stack } from "./stack";
 import { Sculpture } from "./sculpture";
 
@@ -184,14 +185,25 @@ function About() {
 function Contact() {
   return (
     <footer id="contato" className="shell section">
-      <SectionTitle>Contato</SectionTitle>
-      <p>Quer conversar sobre um dos projetos ou uma oportunidade em desenvolvimento?</p>
-      <div className="contact-row">
-        <a className="email" href={"mailto:" + profile.email}>
-          {profile.email}
-          <ArrowUpRight aria-hidden />
-        </a>
-        <CopyEmail email={profile.email} />
+      <div className="reach">
+        <div>
+          <SectionTitle>Contato</SectionTitle>
+          <p className="contact-invite">
+            Vamos conversar<span>?</span>
+          </p>
+          <p className="lead">
+            Quer saber mais sobre um projeto ou falar de uma oportunidade em desenvolvimento? Escreva por
+            aqui.
+          </p>
+          <div className="contact-row">
+            <a className="email" href={"mailto:" + profile.email}>
+              {profile.email}
+              <ArrowUpRight aria-hidden />
+            </a>
+            <CopyEmail email={profile.email} />
+          </div>
+        </div>
+        <ContactForm direct={Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_FROM)} />
       </div>
       <div className="bottom">
         <a className="mono phone" href="tel:+5512981097784">
