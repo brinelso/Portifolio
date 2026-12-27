@@ -1,30 +1,48 @@
-# João Gabriel Vaz — Portfólio
+# João Gabriel Vaz · Build Log
 
-Portfólio pessoal em Next.js App Router, React, Tailwind CSS 4 e Framer Motion.
+Portfólio em PT-BR com Next.js 15 App Router, React, TypeScript, Tailwind CSS 4 e Framer Motion. [Pesquisa](docs/pesquisa.md) · [Plano](docs/plano.md) · [Validação e pendências](docs/validacao.md)
 
-## Começar
+## Rodar localmente
 
-```bash
-npm install
+```sh
+npm ci
 npm run dev
 ```
 
-Abra `http://localhost:3000` no navegador. Para gerar a versão de produção, use `npm run build` e depois `npm run start`.
+Abra [localhost:3000](http://localhost:3000). Para validar a produção, encerre o servidor de desenvolvimento e execute a sequência abaixo. As fontes são baixadas pelo Next durante a compilação.
 
-## Estrutura
+```sh
+npm run lint
+npm run build
+npm run start
+```
 
-- `app/layout.tsx`: idioma, metadados e estilos globais.
-- `app/page.tsx`: entrada da página inicial.
-- `app/data/projects.ts`: cadastro dos projetos (título, resumo, papel, tecnologias, status, período, capa e links).
-- `app/components/project-card.tsx`: card com inclinação 3D no hover, brilho que segue o cursor e capas.
-- `app/components/portfolio.tsx`: seções do portfólio.
-- `app/components/motion.tsx`: componentes reutilizáveis de revelação.
-- `app/globals.css`: tema, tipografia, efeitos e acessibilidade de movimento.
-- `public/curriculo.pdf`: currículo servido pelo botão de download.
-- `public/eu.jpeg`: foto de perfil exibida na seção Sobre.
+## Atualizar o portfólio
 
-## Adicionar um projeto
+- [Projetos](app/data/projects.ts) — Copie uma entrada e use um `slug` único. A ordem na lista define a numeração dentro dos grupos. O primeiro destaque ocupa a largura toda. Os demais destaques ficam em dupla e os itens com `featured: false` vão para o índice.
+- Escreva `summary` em primeira pessoa. `role` descreve a participação individual quando conhecida. `decision` e `detail` explicam o funcionamento na ficha. `note` é a anotação curta de uma composição tipográfica. Omita datas, status e papéis sem confirmação.
+- Cada item de `sources` gera um link com destino próprio. Use uma lista vazia quando só houver detalhes locais. As três primeiras tecnologias aparecem no cartão e a lista completa fica na ficha.
+- [Perfil](app/data/profile.ts) — Nome, formação e contatos principais. A biografia, a linha do tempo e o telefone ficam em [portfolio.tsx](app/components/portfolio.tsx).
+- [Cartões](app/components/project-card.tsx), [diálogos e interações](app/components/motion.tsx), [tema e responsividade](app/globals.css) e [arte de abertura](app/forma.svg/route.ts) têm responsabilidades separadas.
 
-Copie um objeto em `app/data/projects.ts` e preencha os campos. Coloque imagens em `public/projects/<slug>/`.
-`featured: true` coloca o projeto na grade principal; `false` o envia para "Outros projetos".
-Deixe `status` e `role` vazios até confirmar: o card esconde o que não estiver preenchido.
+## Trocar as composições por capturas
+
+Os cinco arquivos antigos `tela.webp` são ilustrativos e continuam fora da interface. Não reutilize esses arquivos como prova do produto. Salve apenas capturas reais autorizadas e sem dados sensíveis em `public/projects/<slug>/`, com um nome novo para evitar cache antigo. Troque o campo `cover` do projeto pela estrutura abaixo, substituindo cada marcador pelos valores da captura.
+
+```ts
+cover: {
+  kind: "capture",
+  src: "/projects/<slug>/<arquivo>",
+  alt: "<descrição do que a tela demonstra>",
+  width: larguraReal,
+  height: alturaReal,
+},
+```
+
+O cartão recorta a imagem a partir do topo. A ficha exibe a captura inteira. Nos três itens do índice a imagem só aparece na ficha. O jogo mantém a variante `gameplay`, com pôster e MP4 sem áudio. O vídeo entra no documento quando a ficha abre e aguarda reprodução manual.
+
+## Compartilhamento
+
+A variável opcional `SITE_URL` recebe a origem pública confirmada, incluindo o protocolo e sem caminho. Defina antes do build. Com a origem configurada, o Next gera canonical, URLs de imagem OG/Twitter, URL de Person e sitemap da página inicial. O arquivo robots também passa a indicar o sitemap. Sem a variável, a prévia mantém a imagem em `/social.png` e omite endereços absolutos do site. O sitemap fica sem entradas. A arte social é gerada em [social.png/route.tsx](app/social.png/route.tsx).
+
+A URL inicial e as âncoras `#inicio`, `#projetos`, `#trajetoria`, `#sobre` e `#contato` permanecem válidas. Cada ficha abre na própria página, sem link independente.
