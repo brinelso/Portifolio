@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { ArrowDown, ArrowUp, ArrowUpRight, Download, MapPin } from "lucide-react";
 import { profile } from "../data/profile";
-import { featuredProjects, otherProjects } from "../data/projects";
+import { featuredProjects, otherProjects, projects } from "../data/projects";
 import { ProjectCard } from "./project-card";
 import { CopyEmail } from "./motion";
-
+import { Stack } from "./stack";
 import { Sculpture } from "./sculpture";
 
 function Header() {
@@ -19,6 +19,7 @@ function Header() {
       </a>
       <nav aria-label="Navegação principal">
         <a href="#projetos">Projetos</a>
+        <a href="#stack">Stack</a>
         <a href="#trajetoria">Trajetória</a>
         <a href="#sobre">Sobre</a>
         <a href="#contato">Contato</a>
@@ -174,18 +175,6 @@ function About() {
           Gosto de trabalhar no back-end e de aplicar IA a tarefas específicas, como qualificar contatos
           comerciais. Também me interesso por Java e Spring Boot.
         </p>
-        <h3 className="eyebrow">Ferramentas que usei</h3>
-        <ul className="skills">
-          <li>
-            TypeScript e PostgreSQL <span>SciTec OS</span>
-          </li>
-          <li>
-            Unity e C# <span>COVID SURVIVOR</span>
-          </li>
-          <li>
-            React e APIs REST <span>Bit-AI</span>
-          </li>
-        </ul>
         <p className="languages mono">Português nativo · Inglês intermediário</p>
       </div>
     </section>
@@ -225,6 +214,9 @@ export default function Portfolio() {
       <main className="shell">
         <Hero />
         <Projects />
+        <Stack projects={projects.map(({ title, stack }) => ({ title, stack }))}>
+          <SectionTitle>Minha stack</SectionTitle>
+        </Stack>
         <Journey />
         <About />
       </main>
