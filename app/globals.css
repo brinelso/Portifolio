@@ -480,10 +480,17 @@ figcaption {
 .details-trigger:hover svg {
   transform: translateX(4px);
 }
-.plate,
 .frame {
   order: -1;
+  position: relative;
+  aspect-ratio: 16/10;
   margin: 14px 14px 0;
+  transition: translate 0.45s cubic-bezier(0.2, 0.8, 0.35, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .entry:hover .frame {
+    translate: 0 -5px;
+  }
 }
 .plate {
   color: var(--ink);
@@ -493,14 +500,13 @@ figcaption {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  aspect-ratio: 16/10;
+  height: 100%;
   padding: 6%;
   gap: 14px;
   border-radius: 3px;
   background-image: radial-gradient(#17171526 0.85px, transparent 1px);
   background-size: 14px 14px;
 }
-.wide .plate,
 .wide .frame {
   order: 1;
   margin: 14px 14px 14px 0;
@@ -528,15 +534,50 @@ figcaption {
 }
 .media {
   overflow: hidden;
-  position: relative;
+  position: absolute;
+  inset: 0;
   border-radius: 3px;
 }
-.frame img {
+.media img,
+.media video {
   width: 100%;
-  height: auto;
-  aspect-ratio: 16/10;
+  height: 100%;
   object-fit: cover;
   object-position: top;
+  transition: object-position 0.6s ease-out;
+}
+.preview {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.32s;
+}
+.frame[data-playing="true"] .preview {
+  opacity: 1;
+}
+.frame[data-playing="true"] img {
+  object-position: bottom;
+  transition: object-position 3.75s 0.25s cubic-bezier(0.38, 0.05, 0.55, 0.95);
+}
+.archive .frame[data-playing="true"] img {
+  transition-duration: 5.5s;
+}
+.illustration {
+  margin-top: 18px;
+}
+.illustration summary {
+  color: var(--accent);
+  cursor: pointer;
+  padding-block: 10px;
+  font-weight: 500;
+}
+.illustration img {
+  margin-top: 12px;
+  width: 100%;
+  height: auto;
+}
+.illustration figcaption {
+  margin: 0;
 }
 .play {
   position: absolute;
@@ -552,32 +593,53 @@ figcaption {
 .other-title {
   margin: var(--section) 0 32px;
 }
-.archive {
-  padding-block: 28px;
-  border-top: 1px solid var(--line);
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 .archive .entry-body {
-  display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
-  align-items: center;
-  gap: 24px;
+  padding: clamp(18px, 2vw, 28px);
 }
-.archive .description,
-.archive .entry-actions {
-  margin: 0;
-}
-.archive .entry-body > div:first-child h3,
+.archive h3,
 .history h3 {
   font-size: clamp(1.4rem, 1.8vw, 1.8rem);
   margin: 8px 0;
 }
-.archive .stack {
-  margin-top: 6px;
+.archive .description {
+  font-size: 1rem;
+  margin-top: 4px;
 }
-.archive .entry-actions {
-  justify-content: flex-end;
+.plate-title {
+  container-type: inline-size;
+  gap: 10%;
+  overflow: hidden;
 }
-
+.plate-title .monogram {
+  font-size: 18cqw;
+  font-weight: 700;
+  letter-spacing: -0.085em;
+  line-height: 0.95;
+}
+.plate-title p {
+  font-size: 5.4cqw;
+  line-height: 1.1;
+}
+.archive:first-child .plate {
+  background-color: var(--red);
+}
+.archive:nth-child(3n) .plate {
+  color: var(--paper);
+  background-color: #222;
+  background-image: radial-gradient(#ffffff24 0.85px, transparent 1px);
+}
+.archive:nth-child(3n) .monogram {
+  color: var(--accent);
+  font-style: italic;
+}
+.archive:nth-child(3n + 2) .monogram::first-letter {
+  color: #d12b20;
+}
 /* Fichas */
 html:has(dialog[open]) {
   overflow: hidden;
@@ -635,16 +697,6 @@ dialog[open] {
 }
 .modal-body {
   padding: var(--pad);
-}
-.modal-body .note {
-  border-left: 3px solid var(--red);
-  padding-left: 18px;
-  color: var(--paper);
-  font-weight: 500;
-  font-size: clamp(1.4rem, 3vw, 2rem);
-  letter-spacing: -0.03em;
-  line-height: 1.25;
-  text-wrap: balance;
 }
 .modal-body .role {
   margin: 10px 0 20px;
@@ -828,13 +880,6 @@ footer > p {
     padding-inline: 14px;
     gap: 10px;
   }
-  .archive .entry-body {
-    grid-template-columns: 1fr 1.7fr;
-  }
-  .archive .entry-actions {
-    grid-column: 2;
-    justify-content: start;
-  }
 }
 @media (max-width: 899px) {
   .hero {
@@ -864,11 +909,8 @@ footer > p {
   .wide {
     grid-template-columns: 1.2fr 1fr;
   }
-  .plate {
-    aspect-ratio: auto;
-  }
-  .plate-leads {
-    aspect-ratio: 16/10;
+  .archive-grid {
+    gap: 12px;
   }
   .split {
     grid-template-columns: 1fr 1.5fr;
@@ -946,7 +988,7 @@ footer > p {
   }
   .project-grid,
   .split,
-  .archive .entry-body {
+  .archive-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
@@ -956,8 +998,8 @@ footer > p {
   .wide {
     display: flex;
   }
-  .wide .plate,
   .wide .frame {
+    aspect-ratio: 16/10;
     order: 1;
     margin: 0 14px 14px;
   }
@@ -966,12 +1008,6 @@ footer > p {
   }
   .entry-actions {
     gap: 4px 16px;
-  }
-  .archive .entry-body {
-    gap: 10px;
-  }
-  .archive .entry-actions {
-    grid-column: auto;
   }
   .bottom a:last-child {
     margin-left: 0;

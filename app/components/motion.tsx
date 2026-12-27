@@ -2,52 +2,81 @@
 
 import { LazyMotion, MotionConfig, domAnimation, m, useReducedMotion, useSpring } from "framer-motion";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
+import type { ProjectCover } from "../data/projects";
 import { ArrowRight, Check, Copy, X } from "lucide-react";
 
 const spring = { stiffness: 220, damping: 24 };
 
-export function Frame({ children }: { children: ReactNode }) {
+export function Frame({ children, cover }: { children: ReactNode; cover: ProjectCover }) {
   const reduce = useReducedMotion();
   const x = useSpring(0, spring);
   const y = useSpring(0, spring);
   const ref = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(false);
+  const [ready, setReady] = useState(false);
+  const illustration = cover.kind === "type" ? cover.illustration : undefined;
 
   useEffect(() => {
-    const frame = ref.current;
-    const card = frame?.closest("article");
-    if (!card || !frame || reduce) return;
-    // O botão de detalhes cobre o cartão. Só a moldura sob o cursor se move.
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const card = ref.current?.closest("article");
+    if (!card || reduce) return;
+    const allowed = matchMedia("(any-hover: hover) and (prefers-reduced-motion: no-preference)");
     const reset = () => {
       x.set(0);
       y.set(0);
+      setActive(false);
     };
     const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" || !fine.matches) return;
-      const box = frame.getBoundingClientRect();
-      const px = (event.clientX - box.left) / box.width;
-      const py = (event.clientY - box.top) / box.height;
-      if (px < 0 || px > 1 || py < 0 || py > 1) return reset();
-      x.set(2 - 4 * py);
-      y.set(4 * px - 2);
+      if (event.pointerType === "touch" || !allowed.matches || card.querySelector("dialog[open]")) return;
+      const box = card.getBoundingClientRect();
+      setActive(true);
+      x.set(4 - (8 * (event.clientY - box.top)) / box.height);
+      y.set((10 * (event.clientX - box.left)) / box.width - 5);
     };
+    card.addEventListener("pointerenter", move);
     card.addEventListener("pointermove", move);
     card.addEventListener("pointerleave", reset);
+    card.addEventListener("click", reset);
+    window.addEventListener("blur", reset);
+    allowed.addEventListener("change", reset);
     return () => {
+      card.removeEventListener("pointerenter", move);
       card.removeEventListener("pointermove", move);
       card.removeEventListener("pointerleave", reset);
+      card.removeEventListener("click", reset);
+      window.removeEventListener("blur", reset);
+      allowed.removeEventListener("change", reset);
     };
   }, [reduce, x, y]);
 
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation}>
-        <div className="frame" ref={ref}>
+        <div className="frame" ref={ref} data-playing={active && (ready || cover.kind === "capture")}>
           <m.div
             className="media"
             style={reduce ? undefined : { rotateX: x, rotateY: y, transformPerspective: 1000 }}
           >
             {children}
+            {illustration && (active || ready) && (
+              <div className="preview" aria-hidden>
+                <Image {...illustration} alt="" unoptimized onLoad={() => setReady(true)} />
+                <span className="play mono">Prévia ilustrativa</span>
+              </div>
+            )}
+            {cover.kind === "gameplay" && active && (
+              <video
+                aria-hidden
+                className="preview"
+                muted
+                loop
+                playsInline
+                autoPlay
+                poster={cover.poster}
+                src={cover.src}
+                onPlaying={() => setReady(true)}
+              />
+            )}
           </m.div>
         </div>
       </LazyMotion>

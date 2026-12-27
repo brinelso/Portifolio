@@ -1,8 +1,9 @@
 // A ordem define o índice editorial. Omitir período, status e links sem confirmação.
 // TODO: substituir as cinco composições tipográficas por capturas reais autorizadas.
-// Os antigos tela.webp são ilustrações e não devem ser usados como capturas.
+// As telas provisórias recebem um aviso na prévia e na ficha.
+type Illustration = { src: string; width: number; height: number };
 export type ProjectCover =
-  | { kind: "type"; motif: "access" | "leads" | "title" }
+  | { kind: "type"; motif: "access" | "leads" | "title"; illustration?: Illustration }
   | { kind: "capture"; src: string; alt: string; width: number; height: number }
   | { kind: "gameplay"; src: string; poster: string; alt: string };
 
@@ -42,7 +43,11 @@ export const projects: Project[] = [
     detail:
       "Cada diretoria tem processos e ferramentas próprios. Organizei o trabalho em quadros com etapas configuráveis e centralizei as regras de acesso. A interface consulta essas regras para exibir as ações disponíveis. Quando alguém faz uma solicitação, o servidor também verifica a permissão.",
     stack: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Auth.js", "Tailwind"],
-    cover: { kind: "type", motif: "access" },
+    cover: {
+      kind: "type",
+      motif: "access",
+      illustration: { src: "/projects/scitec-os/tela.webp", width: 1280, height: 1206 },
+    },
     sources: [{ label: "Código", href: scitec }],
     featured: true,
   },
@@ -60,7 +65,11 @@ export const projects: Project[] = [
     detail:
       "A ferramenta original, feita em Python, encontra comércios por região e analisa seus sites. Integrei esse fluxo ao sistema e adicionei a opção de usar IA na qualificação dos contatos. No SciTec OS, a equipe pode consultar a lista por pontuação, abrir a ficha de uma empresa e encaminhá-la para triagem.",
     stack: ["Python", "pandas", "Overpass API", "Nominatim"],
-    cover: { kind: "type", motif: "leads" },
+    cover: {
+      kind: "type",
+      motif: "leads",
+      illustration: { src: "/projects/b2b-leads-manager/tela.webp", width: 1280, height: 1189 },
+    },
     sources: [
       { label: "Código original", href: "https://github.com/brinelso/Projeto-Lead-Manager" },
       { label: "Integração", href: scitec },
@@ -106,7 +115,11 @@ export const projects: Project[] = [
     detail:
       "Modelei as relações entre os dados e integrei a interface às APIs REST. Também trabalhei na autenticação de quem usa a aplicação.",
     stack: ["React", "Node.js", "MySQL", "Firebase"],
-    cover: { kind: "type", motif: "title" },
+    cover: {
+      kind: "type",
+      motif: "title",
+      illustration: { src: "/projects/bit-ai/tela.webp", width: 1280, height: 1771 },
+    },
     sources: [{ label: "Código", href: "https://github.com/pedrohkf/BIT-AI" }],
     featured: false,
   },
@@ -122,7 +135,11 @@ export const projects: Project[] = [
     detail:
       "Trabalhei na prototipação, corrigi importações e preparei o fluxo de seleção de portais. A demonstração permite percorrer as opções de acesso aos serviços.",
     stack: ["React"],
-    cover: { kind: "type", motif: "title" },
+    cover: {
+      kind: "type",
+      motif: "title",
+      illustration: { src: "/projects/portal-sus/tela.webp", width: 1280, height: 1285 },
+    },
     sources: [], // TODO: incluir o link público se disponível.
     featured: false,
   },
@@ -139,7 +156,11 @@ export const projects: Project[] = [
     detail:
       "A loja reúne nove produtos em três categorias. O carrinho usa sessionStorage para manter os itens durante a navegação na mesma aba. A compra é simulada.",
     stack: ["HTML5", "JavaScript", "Express.js", "API REST"],
-    cover: { kind: "type", motif: "title" },
+    cover: {
+      kind: "type",
+      motif: "title",
+      illustration: { src: "/projects/voidware/tela.webp", width: 1280, height: 1878 },
+    },
     sources: [
       { label: "Código da equipe", href: "https://github.com/guvmancilha-debug/Site_treinamento_Scitec" },
     ],

@@ -108,9 +108,11 @@ function Projects() {
         ))}
       </div>
       <h2 className="other-title">Outros projetos</h2>
-      {otherProjects.map((project, index) => (
-        <ProjectCard key={project.slug} project={project} index={index + featuredProjects.length} compact />
-      ))}
+      <div className="archive-grid">
+        {otherProjects.map((project, index) => (
+          <ProjectCard key={project.slug} project={project} index={index + featuredProjects.length} compact />
+        ))}
+      </div>
     </section>
   );
 }

@@ -17,40 +17,51 @@ function Cover({ project }: { project: Project }) {
   const { cover } = project;
   if (cover.kind === "type") {
     return (
-      <div className={"plate plate-" + cover.motif}>
-        {cover.motif === "access" && (
-          <svg viewBox="0 0 300 210" fill="none" aria-hidden>
-            {[64, 32, 0].map((y) => (
-              <g key={y} transform={`translate(0 ${y})`} stroke="#191917" strokeWidth="1.5">
-                <path fill={y === 32 ? "#f34031" : "#f2efe9"} d="m150 6 118 58-118 58L32 64Z" />
-                <path fill={y === 32 ? "#b22115" : "#191917"} d="m32 64 118 58 118-58v10l-118 58L32 74Z" />
-                <path d="M150 122v10" stroke="#f2efe9" />
-              </g>
-            ))}
-            <path fill="#191917" d="m150 29 72 35-72 35-72-35Zm0 14-43 21 43 21 43-21Z" fillRule="evenodd" />
-            <path fill="#f34031" d="m150 53 23 11-23 11-23-11Z" />
-          </svg>
-        )}
-        {cover.motif === "leads" && (
-          <svg viewBox="0 0 300 210" fill="currentColor" aria-hidden>
-            {Array.from({ length: 9 }, (_, row) =>
-              Array.from({ length: 11 - row }, (_, col) => (
-                <circle
-                  key={row + "-" + col}
-                  cx={40 + row * 11 + col * 22}
-                  cy={21 + row * 21}
-                  r={3 + row * 0.85}
-                />
-              )),
-            )}
-          </svg>
-        )}
-        <p>{project.note}</p>
-      </div>
+      <Frame cover={cover}>
+        <div className={"plate plate-" + cover.motif}>
+          {cover.motif === "access" && (
+            <svg viewBox="0 0 300 210" fill="none" aria-hidden>
+              {[64, 32, 0].map((y) => (
+                <g key={y} transform={`translate(0 ${y})`} stroke="#191917" strokeWidth="1.5">
+                  <path fill={y === 32 ? "#f34031" : "#f2efe9"} d="m150 6 118 58-118 58L32 64Z" />
+                  <path fill={y === 32 ? "#b22115" : "#191917"} d="m32 64 118 58 118-58v10l-118 58L32 74Z" />
+                  <path d="M150 122v10" stroke="#f2efe9" />
+                </g>
+              ))}
+              <path
+                fill="#191917"
+                d="m150 29 72 35-72 35-72-35Zm0 14-43 21 43 21 43-21Z"
+                fillRule="evenodd"
+              />
+              <path fill="#f34031" d="m150 53 23 11-23 11-23-11Z" />
+            </svg>
+          )}
+          {cover.motif === "leads" && (
+            <svg viewBox="0 0 300 210" fill="currentColor" aria-hidden>
+              {Array.from({ length: 9 }, (_, row) =>
+                Array.from({ length: 11 - row }, (_, col) => (
+                  <circle
+                    key={row + "-" + col}
+                    cx={40 + row * 11 + col * 22}
+                    cy={21 + row * 21}
+                    r={3 + row * 0.85}
+                  />
+                )),
+              )}
+            </svg>
+          )}
+          {cover.motif === "title" && (
+            <span className="monogram" aria-hidden>
+              {project.title}
+            </span>
+          )}
+          <p>{project.note}</p>
+        </div>
+      </Frame>
     );
   }
   return (
-    <Frame>
+    <Frame cover={cover}>
       <Image
         src={cover.kind === "capture" ? cover.src : cover.poster}
         width={cover.kind === "capture" ? cover.width : 1280}
@@ -79,7 +90,9 @@ export function ProjectCard({
   const { cover, category, title, period, status, context, stack } = project;
   const number = String(index + 1).padStart(2, "0");
   return (
-    <article className={compact ? "entry archive" : index === 0 ? "entry feature wide" : "entry feature"}>
+    <article
+      className={compact ? "entry feature archive" : index === 0 ? "entry feature wide" : "entry feature"}
+    >
       <div className="entry-body">
         <div>
           <p className="eyebrow">
@@ -120,7 +133,15 @@ export function ProjectCard({
                 alt={cover.alt}
               />
             )}
-            {compact && cover.kind === "type" && <p className="note">{project.note}</p>}
+            {cover.kind === "type" && cover.illustration && (
+              <details className="illustration">
+                <summary>Ver prévia ilustrativa</summary>
+                <figure>
+                  <figcaption>Prévia ilustrativa de {title}. A interface real pode ser diferente.</figcaption>
+                  <Image {...cover.illustration} alt={"Ilustração da interface de " + title} unoptimized />
+                </figure>
+              </details>
+            )}
             <h3>{project.decision}</h3>
             <p>{project.detail}</p>
             <p className="stack mono">{stack.join(" · ")}</p>
@@ -133,7 +154,7 @@ export function ProjectCard({
           <Sources project={project} />
         </div>
       </div>
-      {!compact && <Cover project={project} />}
+      <Cover project={project} />
     </article>
   );
 }
